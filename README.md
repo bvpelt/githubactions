@@ -87,3 +87,50 @@ jobs:
 The first-interaction is part of github and can be found at: https://github.com/actions/first-interaction. This means you can create your own github actions, based on these templates.
 
 In the example the action is defined onder steps/uses with name actions/first-interaction@v1 and with is used to pass information.
+
+## Workflows
+
+A workflow is a configurable automated proces that will run one or more jobs. Workflows are defined by a yaml file which is checked in to your repository.
+
+Workflow triggers are events that cause the workflow to run:
+- events that occur in your workflow repository
+- events that occur outside of github and trigger a repository_dispatch event on github
+- scheduled times
+- manual
+
+A repository can contain multiple workflows.
+
+The workflow is identified by the name property inside the workflow, or the name of the workflow yaml file.
+
+### Workflow components
+
+Github Action Workflow components:
+- actions: reusable tasks that perform a specific job within a workflow
+- workflows: automated processes defined in the repository that coordinate one or more jobs triggered by events or on a schedule
+- jobs: groups of steps that execute on the same runner, typically running in parallel, unless configured otherwise
+- steps: individual tasks within a job that run commands or actions sequentially
+- runs: instances of workflow execution triggered by events, representing the complete run-through of a workflow
+- runners: servers that host the environment where the jobs are executed, available as github-hosted or selfhosted options
+- marketplace: a platform to find and share reusable actions, enhancing workflow capabilities with community-developed tools
+
+![components](./image/github-actions-02.png)
+
+### Scheduled events
+
+Schedule can use a [cron expression](https://www.cron.express/learn#cron-fields) to trigger a workflow at a specific time or day.
+
+![cron-expression](./image/github-actions-03.png)
+
+example for syntax of a scheduled event in a workflow
+
+```yaml
+on:
+  schedule:
+    - cron: '30 5 * * 1,3'
+    - cron: '30 5 * * 2,4'
+
+jobs:    
+```
+
+To build a cron-expression see https://crontab.guru/
+
