@@ -286,9 +286,8 @@ could not create workflow dispatch event: HTTP 403: Resource not accessible by i
 Since this does not work, first create a specific GITHUB_TOKEN to run workflows using the account settings / developer settings
 
 ```bash
-@bvpelt ➜ /workspaces/Github-Examples/github-actions (main) $ export GITHUB_TOKEN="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"
-@bvpelt ➜ /workspaces/Github-Examples/github-actions (main) $ echo $GITHUB_TOKEN
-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
+@bvpelt ➜ /workspaces/Github-Examples/github-actions (main) $ export GITHUB_TOKEN=<value>
+@bvpelt ➜ /workspaces/Github-Examples/github-actions (main) $ echo $GITHUB_TOKEN <value>
 @bvpelt ➜ /workspaces/Github-Examples/github-actions (main) $ gh workflow run manual.yml -f name=mona -f greeting=hello -F data=@mydata
 ✓ Created workflow_dispatch event for manual.yml at main
 https://github.com/bvpelt/Github-Examples/actions/runs/47410823412
